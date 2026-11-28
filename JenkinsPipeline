@@ -1,18 +1,12 @@
 pipeline {
     agent any
-    environment { 
-        DEPLOY_TO = 'production'
+    triggers {
+        cron('*/5 * * * *')
     }
     stages {
-        stage('Welcome Step') {
-            when { 
-                allOf { 
-	        equals(actual: currentBuild.number, expected: 1)
-environment name: 'DEPLOY_TO', value: 'production'
-                } 
-            }
-            steps { 
-                echo 'Welcome to DevOps Bootcamp'
+        stage('Example') {
+            steps {
+                echo 'Hello World'
             }
         }
     }
